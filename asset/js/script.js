@@ -95,7 +95,7 @@ function displayGames() {
     searchBar.addEventListener('keyup', function(event) {
         if(event.key == 'Enter') {
             
-            fetch('https://cors-anywhere.herokuapp.com/http://www.gamespot.com/api/games/?api_key=d5f9d95899dd3f623ef0db6a138808c83f7967cd&format=json&filter=name:'
+            fetch('https://cors-anywhere.herokuapp.com/http://www.gamespot.com/api/games/?api_key=' + window.APP_CONFIG.gamespotKey + '&format=json&filter=name:'
             + encodeURIComponent(searchBar.value)
             )
             
@@ -123,7 +123,7 @@ function displayGames() {
                 storedGamesArray();
                 renderGames();
                 
-                fetch('https://cors-anywhere.herokuapp.com/http://www.gamespot.com/api/reviews/?api_key=d5f9d95899dd3f623ef0db6a138808c83f7967cd&format=json&filter=title:'
+                fetch('https://cors-anywhere.herokuapp.com/http://www.gamespot.com/api/reviews/?api_key=' + window.APP_CONFIG.gamespotKey + '&format=json&filter=title:'
                 + encodeURIComponent (searchBar.value))
                 
                 .then(function(results){
@@ -204,8 +204,6 @@ function clearStorage() {
     // &filter=name:skyrim
 
 
-// fetch('https://cors-anywhere.herokuapp.com/http://www.gamespot.com/api/games/?api_key=d5f9d95899dd3f623ef0db6a138808c83f7967cd&format=json&filter=name:' 
-// + searchBar + 'd5f9d95899dd3f623ef0db6a138808c83f7967cd')
 
 
 
@@ -213,7 +211,7 @@ function clearStorage() {
 // 	"method": "GET",
 // 	"headers": {
 // 		"x-rapidapi-host": "whatoplay.p.rapidapi.com",
-// 		"x-rapidapi-key": "6163485b7bmsh9693ebb0587cf03p1d5ee0jsn4d2061252a39"
+// 		"x-rapidapi-key": window.APP_CONFIG.rapidapiKey
 // 	}
 // })
 // .then(function(response) {
